@@ -45,3 +45,6 @@ animations/*/.hyperframes/
 animations/*/renders/
 
 animations/*/.thumbnails/
+
+# ── Cloudflare ──
+.wrangler/
