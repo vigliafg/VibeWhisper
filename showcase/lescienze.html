@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Scienze Archive — VibeWhisper</title>
+  <meta name="description" content="Le Scienze Archive: server self-hosted in Go per 4.576 articoli e 501 numeri (1968–2010). Ricerca SQLite FTS5, PDF originali in streaming, PWA, Raspberry Pi e AI opzionale, partendo dai due DVD originali.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">VibeWhisper</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#sezioni" class="active">Sezioni</a></li>
+      <li><a href="noesis.html">Noesis</a></li>
+    </ul>
+    <button class="hamburger" onclick="var o=document.getElementById('mobileNav');o.classList.toggle('open');this.textContent=o.classList.contains('open')?'✕':'☰';" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-nav-overlay" id="mobileNav" onclick="this.classList.remove('open');document.querySelector('.hamburger').textContent='☰';">
+    <a href="index.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Home</a>
+    <a href="index.html#sezioni" class="active" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Sezioni</a>
+    <a href="noesis.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Noesis</a>
+  </div>
+</nav>
+
+<main>
+  <div class="project-hero">
+    <picture>
+      <source media="(max-width: 768px)" srcset="banner-lescienze-mobile.svg">
+      <img src="banner-lescienze.svg" alt="Le Scienze Archive Banner" class="project-hero-banner">
+    </picture>
+    <a href="documenti.html" class="back-link">← Sezione Documenti &amp; PDF</a>
+    <div class="icon-lg amber">📚</div>
+    <h1>Le Scienze Archive</h1>
+    <p class="subtitle">
+      Server <strong>self-hosted in Go</strong> per un archivio editoriale di <strong>4.576 articoli</strong> e <strong>501 numeri</strong> (1968–2010). Parte dai due DVD originali e li trasforma in un sito consultabile da browser, tablet e telefono: ricerca full-text, PDF originali in streaming, PWA, Raspberry Pi e AI opzionale.
+    </p>
+    <div class="tech-tags">
+      <span class="tech-tag">Go</span>
+      <span class="tech-tag">SQLite FTS5</span>
+      <span class="tech-tag">PWA</span>
+      <span class="tech-tag">PDF.js</span>
+      <span class="tech-tag">Raspberry Pi</span>
+      <span class="tech-tag">Capacitor</span>
+      <span class="tech-tag">OpenRouter</span>
+    </div>
+    <div style="margin-top:20px;">
+      <a href="https://github.com/vigliafg/lescienze-server" class="link-btn" target="_blank" rel="noopener">🔗 Codice sorgente</a>
+      <a href="https://github.com/vigliafg/lescienze-server/releases/tag/v0.2.4" class="link-btn" target="_blank" rel="noopener">🏷️ Release 0.2.4</a>
+      <a href="https://vigliafg.github.io/lescienze-pubblico/" class="link-btn" target="_blank" rel="noopener">🧭 Procedura guidata</a>
+      <a href="https://github.com/vigliafg/lescienze-pubblico" class="link-btn" target="_blank" rel="noopener">🧰 Strumenti per i DVD</a>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <div class="section-card section-cose">
+      <h2>📖 Cos'è</h2>
+      <p>
+        <strong>Le Scienze Archive</strong> è un piccolo server che trasforma i due DVD del numero speciale in una biblioteca consultabile. Un solo binario Go mette insieme <strong>ricerca full-text</strong>, lettura del testo OCR, <strong>PDF originali</strong> in streaming, interfaccia web/PWA e un'API JSON. Non c'è un cloud da configurare e non c'è un database da caricare online: tutto gira sul computer di casa.
+      </p>
+      <p>
+        Il punto di partenza sono i DVD dell'utente: il database e le 501 copertine vengono estratti dall'installer del primo disco, mentre i 4.576 PDF vengono uniti in un'unica ISO. Il server non distribuisce contenuti: li legge dal supporto locale e li serve solo sulla rete in cui gira.
+      </p>
+    </div>
+
+    <div class="section-card section-chiserve">
+      <h2>👤 A chi serve</h2>
+      <p>
+        A chi possiede i DVD originali e vuole smettere di cercare un articolo aprendo disco per disco. A chi ha un PC o un Raspberry Pi sempre acceso e vuole una biblioteca raggiungibile dal tablet in salotto. A chi vuole studiare un caso reale di <strong>archivio digitale completo</strong>: conversione dei dati, indicizzazione FTS5, streaming di PDF, PWA offline e un'AI opzionale con costi trasparenti.
+      </p>
+    </div>
+
+    <div class="section-card section-comefunziona">
+      <h2>⚙️ Come funziona</h2>
+      <ul class="feature-list">
+        <li><span class="dot amber"></span> <strong>1. Estrai l'archivio</strong> — <code>prepara-archivio</code> legge l'installer del DVD 1, converte <code>LeScienze.db</code> nello schema del server e crea <code>data/library.db</code> e <code>copertine/</code>.</li>
+        <li><span class="dot blue"></span> <strong>2. Unisci i PDF</strong> — <code>unifica-iso</code> prende i PDF da entrambi i DVD e costruisce <code>LESCIENZE_COMPLETO.iso</code>, con verifica MD5 dei 4.576 file.</li>
+        <li><span class="dot green"></span> <strong>3. Avvia il server</strong> — <code>lescienze</code> apre il database in sola lettura, monta l'ISO e serve l'interfaccia su HTTP e, se vuoi, HTTPS.</li>
+        <li><span class="dot rose"></span> <strong>4. Cerca e leggi</strong> — dalla home cerchi per parola, anno, numero, autore o categoria; apri il testo OCR o il PDF originale; esporti in HTML, Markdown, TXT o PDF.</li>
+      </ul>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">4.576</div><div class="lbl">Articoli</div></div>
+      <div class="stat-card"><div class="num">501</div><div class="lbl">Numeri</div></div>
+      <div class="stat-card"><div class="num">9,4 GB</div><div class="lbl">PDF in una ISO</div></div>
+      <div class="stat-card"><div class="num">1</div><div class="lbl">Binario Go</div></div>
+    </div>
+
+    <h2>✨ Caratteristiche principali</h2>
+    <ul class="feature-list">
+      <li><span class="dot amber"></span> <strong>Ricerca FTS5</strong> — filtri per anno, numero, autore, categoria e rubrica, ordinamenti, snippet e paginazione.</li>
+      <li><span class="dot blue"></span> <strong>Testo OCR normalizzato</strong> — accenti, spazi, virgolette e parole incollate vengono corretti senza riscrivere il contenuto; il PDF resta la fonte autorevole.</li>
+      <li><span class="dot green"></span> <strong>PDF in streaming</strong> — <code>Range</code>, <code>HEAD</code>, <code>206</code> e <code>416</code> corretti, dall'ISO o da una cartella di PDF.</li>
+      <li><span class="dot rose"></span> <strong>Due edizioni, un binario</strong> — completo con PDF oppure solo testo, con la stessa base di codice e lo stesso database.</li>
+      <li><span class="dot purple"></span> <strong>PWA e Android</strong> — shell offline, installazione su schermata Home, app Capacitor con archivio offline e PDF remoti.</li>
+      <li><span class="dot amber"></span> <strong>Raspberry Pi</strong> — pensato per stare sempre acceso: ricerca in 130–550 ms e PDF in 16–106 ms sul Pi 4.</li>
+      <li><span class="dot blue"></span> <strong>AI opzionale</strong> — pulizia OCR, aggiornamento con fonti e rigenerazione delle figure originali, con stima prima, costo effettivo dopo e cronologia.</li>
+      <li><span class="dot green"></span> <strong>Un solo eseguibile</strong> — Linux amd64/arm64, Windows e macOS, senza runtime esterni.</li>
+    </ul>
+
+    <h2>📊 Numeri e prestazioni</h2>
+    <div class="section-card">
+      <table style="width:100%;border-collapse:collapse;font-size:0.9rem;color:var(--text-muted);">
+        <tr><td style="padding:8px 0;border-bottom:1px solid var(--border);">Ricerca «perché»</td><td style="padding:8px 0;border-bottom:1px solid var(--border);text-align:right;color:var(--text);font-weight:700;">552 ms</td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid var(--border);">Ricerca «energia»</td><td style="padding:8px 0;border-bottom:1px solid var(--border);text-align:right;color:var(--text);font-weight:700;">487 ms</td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid var(--border);">Ricerca «cancro»</td><td style="padding:8px 0;border-bottom:1px solid var(--border);text-align:right;color:var(--text);font-weight:700;">171 ms</td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid var(--border);">Range PDF 64 KB</td><td style="padding:8px 0;border-bottom:1px solid var(--border);text-align:right;color:var(--text);font-weight:700;">15,7 ms</td></tr>
+        <tr><td style="padding:8px 0;">PDF completo (2,2 MB)</td><td style="padding:8px 0;text-align:right;color:var(--text);font-weight:700;">106 ms</td></tr>
+      </table>
+      <p class="small" style="margin:12px 0 0;color:var(--text-muted);">Misure reali su Raspberry Pi 4, client su rete locale.</p>
+    </div>
+
+    <h2>🧱 Architettura</h2>
+    <div class="section-card">
+      <ul class="feature-list">
+        <li><span class="dot amber"></span> <strong>Server Go</strong> — un binario statico: API JSON, rotte PDF, Basic Auth opzionale, rate limit, HTTPS, shutdown pulito.</li>
+        <li><span class="dot blue"></span> <strong>SQLite + FTS5</strong> — database dell'archivio aperto in sola lettura; indice full-text con filtri e snippet.</li>
+        <li><span class="dot green"></span> <strong>Media provider</strong> — legge i PDF da un'ISO 9660 o da una cartella, senza estrarli.</li>
+        <li><span class="dot rose"></span> <strong>Web/PWA</strong> — HTML, CSS e JavaScript senza framework, incorporati nel binario; PDF.js per il viewer.</li>
+        <li><span class="dot purple"></span> <strong>Pipeline AI</strong> — client OpenAI-compatibile, cache su disco, stima prezzi e cronologia dei risultati.</li>
+      </ul>
+    </div>
+
+    <h2>🚀 Provarlo</h2>
+    <p>
+      Il codebase è pubblico su <a href="https://github.com/vigliafg/lescienze-server" style="color:var(--accent-2);">vigliafg/lescienze-server</a>. Per usare l'archivio servono i due DVD originali: la procedura guidata spiega passo passo come estrarre database, copertine e ISO e come avviare il server su Windows, macOS, Linux o Raspberry Pi.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+      <a href="https://vigliafg.github.io/lescienze-pubblico/" class="link-btn" target="_blank" rel="noopener">🧭 Apri la procedura guidata</a>
+      <a href="https://github.com/vigliafg/lescienze-server" class="link-btn" target="_blank" rel="noopener">🔗 Codice sorgente</a>
+      <a href="https://github.com/vigliafg/lescienze-pubblico" class="link-btn" target="_blank" rel="noopener">🧰 Strumenti per i DVD</a>
+    </div>
+
+    <div class="section-card section-cose" style="margin-top:28px;">
+      <h2>⚖️ Contenuti e licenza</h2>
+      <p>
+        Il <strong>codice</strong> è distribuito con licenza MIT. I <strong>contenuti</strong> — testi OCR, PDF, copertine e database — non sono inclusi nel repository e non sono coperti da quella licenza: restano dei rispettivi titolari e vanno usati solo da chi possiede i DVD originali, per uso privato. Il progetto non è affiliato a <em>Le Scienze</em>.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>VibeWhisper · <a href="documenti.html" style="color:var(--accent-2);">Documenti &amp; PDF</a> · <a href="https://github.com/vigliafg/lescienze-server" style="color:var(--accent-2);">GitHub</a> · 2026</p>
+</footer>
+
+</body>
+</html>

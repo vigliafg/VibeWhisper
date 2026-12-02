@@ -2,7 +2,7 @@
 
 > Idee che diventano codice
 
-**VibeWhisper** è il portfolio showcase di **44 progetti** raccolti in **9 sezioni tematiche** — dal mondo dei PDF agli EPUB, dalla traduzione di documenti ai diagrammi Mermaid, dal cloud storage al batch renaming, dalla dettatura vocale all'analisi forex, fino ai database relazionali. Ogni progetto risolve un problema reale con un'interfaccia pensata per chi la usa.
+**VibeWhisper** è il portfolio showcase di **45 progetti** raccolti in **9 sezioni tematiche** — dal mondo dei PDF agli EPUB, dalla traduzione di documenti ai diagrammi Mermaid, dal cloud storage al batch renaming, dalla dettatura vocale all'analisi forex, fino ai database relazionali. Ogni progetto risolve un problema reale con un'interfaccia pensata per chi la usa.
 
 ## 🚀 Guarda lo Showcase
 
@@ -15,7 +15,7 @@ La home è un hub: ogni sezione raccoglie i progetti per **tipo di lavoro**.
 | Sezione | Progetti | Cosa contiene |
 |---|---|---|
 | [🧭 Noesis](showcase/noesis.html) | 14 | Reader, traduzione EPUB/PDF, cloner, engine, EPUB tools, Excalidraw, Roads, sito |
-| [📄 Documenti & PDF](showcase/documenti.html) | 6 | pdfhandler, pdfhandler-ng, pdfextractor, pdfshow, Pandoc WASM Studio, Book Consultant |
+| [📄 Documenti & PDF](showcase/documenti.html) | 7 | pdfhandler, pdfhandler-ng, pdfextractor, pdfshow, Pandoc WASM Studio, Book Consultant, Le Scienze Archive |
 | [📚 EPUB & libri](showcase/epub-libri.html) | 6 | EPUB Studio (v0.1.0, desktop multipiattaforma), IBS Metadata Scraper, epub2site, epubsplitter, epubslimer, fscalibre |
 | [🌍 Lingua & voce](showcase/lingua-voce.html) | 3 | mdtranslator, cli_translator, NovoDictate |
 | [📈 Finanza](showcase/finanza.html) | 4 | ForexFlow AI, ForexVision, ForexSMC, FX Trading Analyst |
@@ -59,6 +59,7 @@ La sezione **Noesis** ha una mappa dedicata che classifica i 14 repository in 6 
 | 📈 [ForexVision](showcase/forexvision.html) | Tecnica, SMC e sentiment in un unico verdetto | Vanilla JS, Canvas, Yahoo Finance |
 | 📈 [ForexSMC](showcase/forexsmc.html) | Analizzatore SMC/ICT per EUR/USD, GBP/USD e USD/JPY | HTML, Vanilla JS, Python |
 | 📝 [Book Consultant](showcase/book-consultant.html) | Assistente desktop per scrivere libri: editor a sezioni, cinque personalità AI che propongono, versioning live, Second Brain, figure generate ed export in cinque formati. Release 1.0.0, 455 test | Python, Flet 1.1.4, SQLite, OpenRouter |
+| 📚 [Le Scienze Archive](showcase/lescienze.html) | Archivio self-hosted 1968–2010: 4.576 articoli e 501 numeri dai due DVD originali, ricerca FTS5, PDF in streaming, PWA, Raspberry Pi e AI opzionale | Go, SQLite FTS5, PWA, PDF.js, Capacitor |
 | 🔎 [fscalibre](showcase/fscalibre.html) | Ricerca fuzzy nella libreria Calibre: titolo, autore, descrizione e tag in AND, soglia regolabile, TUI Textual e GUI Flet sullo stesso motore | Python, Textual, Flet, rapidfuzz |
 | 📉 [FX Trading Analyst](showcase/fx-trading-analyst.html) | Briefing FX giornaliero con SMC e analisi tecnico-statistica sugli stessi candle, più sentiment, analoghi, dibattito e scorecard. Solo stdlib | Python, Claude Code Skill, Bootstrap |
 | 📊 [LazStats JS](showcase/lazstatjs.html) | Statistica inferenziale nel browser, 100% client-side | React 19, TypeScript, Victory |
