@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Scienze Pubblico — VibeWhisper</title>
+  <meta name="description" content="Le Scienze Pubblico: documentazione e strumenti per trasformare i due DVD originali in library.db, 501 copertine e un'unica ISO con 4.576 PDF. Procedura guidata per Windows, macOS, Linux e Raspberry Pi. Nessun contenuto distribuito.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">VibeWhisper</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#sezioni" class="active">Sezioni</a></li>
+      <li><a href="noesis.html">Noesis</a></li>
+    </ul>
+    <button class="hamburger" onclick="var o=document.getElementById('mobileNav');o.classList.toggle('open');this.textContent=o.classList.contains('open')?'✕':'☰';" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-nav-overlay" id="mobileNav" onclick="this.classList.remove('open');document.querySelector('.hamburger').textContent='☰';">
+    <a href="index.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Home</a>
+    <a href="index.html#sezioni" class="active" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Sezioni</a>
+    <a href="noesis.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Noesis</a>
+  </div>
+</nav>
+
+<main>
+  <div class="project-hero">
+    <a href="reanimated.html" class="back-link">← Reanimated</a>
+    <div class="icon-lg amber">📀</div>
+    <h1>Le Scienze Pubblico <span class="tech-tag" style="vertical-align:middle;font-size:0.8rem;">v0.1.3</span></h1>
+    <p class="subtitle">
+      Il repository <strong>pubblico</strong> con la documentazione e i programmi per trasformare i due DVD originali di <em>Le Scienze</em> in <code>library.db</code>, 501 copertine e un'unica ISO con 4.576 PDF — pronti per il server locale. Include una <strong>procedura guidata</strong> per Windows, macOS, Linux e Raspberry Pi.
+    </p>
+    <div class="tech-tags">
+      <span class="tech-tag">Go</span>
+      <span class="tech-tag">ISO 9660</span>
+      <span class="tech-tag">SQLite</span>
+      <span class="tech-tag">innoextract</span>
+      <span class="tech-tag">PWA</span>
+      <span class="tech-tag">MIT / CC BY-NC-SA</span>
+    </div>
+    <div style="margin-top:20px;">
+      <a href="https://github.com/vigliafg/lescienze-pubblico" class="link-btn" target="_blank" rel="noopener">🔗 GitHub</a>
+      <a href="https://vigliafg.github.io/lescienze-pubblico/" class="link-btn" target="_blank" rel="noopener">🧭 Procedura guidata</a>
+      <a href="https://github.com/vigliafg/lescienze-pubblico/releases/tag/v0.1.3" class="link-btn" target="_blank" rel="noopener">⬇️ Release 0.1.3</a>
+      <a href="lescienze.html" class="link-btn">🖥️ Server Le Scienze</a>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <div class="section-card section-cose">
+      <h2>📖 Cos'è</h2>
+      <p>
+        <strong>Le Scienze Pubblico</strong> è il progetto che rende <strong>riproducibile</strong> la costruzione dell'archivio: chi possiede i due DVD non deve indovinare quali file estrarre, come convertire il database o come unire i PDF. Il repository contiene i programmi, i manifest di verifica e le guide passo passo; i contenuti restano sui DVD dell'utente.
+      </p>
+      <p>
+        È il complemento pubblico di <a href="lescienze.html" style="color:var(--accent-2);">Le Scienze Archive</a>: questo progetto <strong>costruisce i dati</strong> (database, copertine, ISO), il server li <strong>serve</strong> come archivio ricercabile.
+      </p>
+    </div>
+
+    <div class="section-card section-chiserve">
+      <h2>👤 A chi serve</h2>
+      <p>
+        A chi possiede i due DVD originali e vuole consultarli dal browser, dal tablet o dal telefono. A chi vuole un <strong>percorso guidato</strong> senza essere programmatore: ogni passo dice cosa fare, cosa deve apparire e cosa fare se qualcosa non va. A chi studia un caso reale di <strong>recupero di un archivio editoriale</strong>: estrazione da installer, conversione di schema, normalizzazione OCR, ISO 9660 e verifica MD5.
+      </p>
+    </div>
+
+    <div class="section-card section-rischio" style="border-color:rgba(251,191,36,0.28);">
+      <h2>🚫 Cosa NON contiene</h2>
+      <p>
+        Il repository <strong>non distribuisce contenuti</strong>. Non troverai i PDF degli articoli, il database <code>library.db</code>, le 501 copertine, l'ISO <code>LESCIENZE_COMPLETO.iso</code> né un pacchetto pronto con i contenuti. I due DVD originali contengono già tutto: gli strumenti li trasformano <strong>sul computer dell'utente</strong>.
+      </p>
+      <p>
+        Usa la procedura solo se possiedi legittimamente i DVD. L'archivio ottenuto è per <strong>uso privato</strong>: non ridistribuirlo e non caricarlo su servizi pubblici. <em>Le Scienze</em> è un marchio dei rispettivi titolari; il progetto non è affiliato alla rivista.
+      </p>
+    </div>
+
+    <div class="section-card section-comefunziona">
+      <h2>⚙️ Come funziona</h2>
+      <ul class="feature-list">
+        <li><span class="dot amber"></span> <strong>1. Estrai l'archivio</strong> — <code>prepara-archivio</code> legge l'installer del DVD 1 con <code>innoextract</code>, converte <code>LeScienze.db</code> nello schema del server, normalizza il testo OCR e crea <code>data/library.db</code> e <code>copertine/</code>.</li>
+        <li><span class="dot cyan"></span> <strong>2. Unisci i PDF</strong> — <code>unifica-iso</code> legge i nomi Joliet da <code>/articoli</code> dei due DVD, scarta i duplicati identici e costruisce <code>LESCIENZE_COMPLETO.iso</code> con tutti i PDF in <code>/ARTICOLI</code>.</li>
+        <li><span class="dot green"></span> <strong>3. Verifica</strong> — controlla numero, nomi, dimensioni e MD5 dei 4.576 file usando il manifest incluso.</li>
+        <li><span class="dot purple"></span> <strong>4. Avvia il server</strong> — <code>lescienze</code> apre database in sola lettura e ISO, e serve l'archivio su HTTP/HTTPS.</li>
+      </ul>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">2</div><div class="lbl">DVD originali</div></div>
+      <div class="stat-card"><div class="num">4.576</div><div class="lbl">PDF verificati</div></div>
+      <div class="stat-card"><div class="num">501</div><div class="lbl">Copertine</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Piattaforme</div></div>
+    </div>
+
+    <h2>🚀 Avvio rapido</h2>
+    <p>Scarica dal repository la cartella <code>bin</code> del tuo sistema e mettila in una cartella di lavoro — per esempio <code>C:\LesScienze</code> su Windows o <code>~/LesScienze</code> su macOS/Linux — insieme ai due file <code>LESCIENZE1.iso</code> e <code>LESCIENZE2.iso</code>.</p>
+
+    <h3>Windows</h3>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+.\prepara-archivio.exe LESCIENZE1.iso LESCIENZE2.iso
+.\unifica-iso.exe LESCIENZE1.iso LESCIENZE2.iso LESCIENZE_COMPLETO.iso
+.\lescienze.exe --db data\library.db --covers copertine --iso LESCIENZE_COMPLETO.iso --host 0.0.0.0 --port 4557</pre>
+
+    <h3>macOS</h3>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+chmod +x prepara-archivio unifica-iso lescienze
+./prepara-archivio LESCIENZE1.iso LESCIENZE2.iso
+./unifica-iso LESCIENZE1.iso LESCIENZE2.iso LESCIENZE_COMPLETO.iso
+./lescienze --db data/library.db --covers copertine --iso LESCIENZE_COMPLETO.iso --host 0.0.0.0 --port 4557</pre>
+
+    <h3>Linux / Raspberry Pi</h3>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+chmod +x prepara-archivio unifica-iso lescienze
+./prepara-archivio LESCIENZE1.iso LESCIENZE2.iso
+./unifica-iso LESCIENZE1.iso LESCIENZE2.iso LESCIENZE_COMPLETO.iso
+./lescienze --db data/library.db --covers copertine --iso LESCIENZE_COMPLETO.iso --host 0.0.0.0 --port 4557</pre>
+
+    <p>Poi apri <code>http://localhost:4557</code>. Su macOS <code>prepara-archivio</code> ha bisogno di <code>innoextract</code> (Homebrew) oppure della cartella <code>app</code> estratta da <code>install.dmg</code>; su Linux ARM64 va installato dal gestore pacchetti. La guida completa spiega entrambi i modi.</p>
+
+    <h2>🔐 HTTPS facoltativo</h2>
+    <p>
+      Nella cartella del sistema trovi <code>avvia.sh</code> (o <code>avvia.command</code> / <code>avvia.bat</code>) e <code>genera-certificato.sh</code>. Il launcher attiva HTTPS da solo quando esistono <code>tls/server.crt</code> e <code>tls/server.key</code>:
+    </p>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+chmod +x avvia.sh genera-certificato.sh
+./genera-certificato.sh      # CA locale + certificato del server
+./avvia.sh                   # HTTP + HTTPS</pre>
+    <p>Apri <code>https://IP-DEL-SERVER:4559</code> e installa <code>tls/ca.crt</code> sui dispositivi. Con HTTPS i download non chiedono conferme e la PWA si può installare. Su Windows la generazione richiede OpenSSL (Git per Windows o WSL).</p>
+
+    <h2>📦 Cosa producono gli strumenti</h2>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+LESCIENZE1.iso + LESCIENZE2.iso
+        │
+        ├─ prepara-archivio
+        │     ├─ data/library.db      database normalizzato per il server
+        │     └─ copertine/           501 copertine
+        │
+        └─ unifica-iso
+              └─ LESCIENZE_COMPLETO.iso   4.576 PDF in /ARTICOLI</pre>
+
+    <h2>✅ Verifica</h2>
+    <p>Dopo l'unione:</p>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+./unifica-iso -verifica LESCIENZE_COMPLETO.iso</pre>
+    <p>Deve riportare <code>PDF trovati: 4576</code> e <code>MD5: OK (4576 file)</code>. Il manifest <code>MD5SUMS-PDF</code> è incluso nel repository. Lo SHA256 dell'ISO prodotta <strong>non</strong> coincide con quello dell'ISO ufficiale: quella ufficiale contiene anche database e copertine, mentre la tua contiene solo i PDF. La verifica corretta è quella per singolo file.</p>
+
+    <h2>🤖 Rilettura AI facoltativa</h2>
+    <p>
+      Il server funziona <strong>senza AI</strong>: ricerca, lettura, PDF ed export sono gratuiti. La rilettura AI corregge l'OCR, aggiunge un aggiornamento con fonti e rigenera le figure originali; parte solo se la avvii da un articolo, dopo la stima dei costi. Serve una chiave OpenRouter, incollata nella pagina <strong>AI</strong> del server e salvata in <code>llm.key</code>, senza riavvio. La procedura illustrata è nella guida guidata, passo 9.
+    </p>
+
+    <h2>🖥️ Piattaforme</h2>
+    <table>
+      <thead>
+        <tr><th>Pacchetto</th><th>Contenuto</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>bin/windows-amd64/</code></td><td><code>lescienze.exe</code>, <code>prepara-archivio.exe</code>, <code>unifica-iso.exe</code>, <code>innoextract.exe</code></td></tr>
+        <tr><td><code>bin/darwin-amd64/</code></td><td>Gli stessi programmi per Mac Intel</td></tr>
+        <tr><td><code>bin/darwin-arm64/</code></td><td>Gli stessi programmi per Mac Apple Silicon</td></tr>
+        <tr><td><code>bin/linux-amd64/</code></td><td>Gli stessi programmi per Linux Intel/AMD</td></tr>
+        <tr><td><code>bin/linux-arm64/</code></td><td>Gli stessi programmi per Raspberry Pi e ARM64</td></tr>
+      </tbody>
+    </table>
+
+    <h2>🗂️ Contenuto del repository</h2>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+README.md               introduzione e avvio rapido
+GUIDA-COMPLETA.md       procedura dettagliata Windows, macOS e Linux
+TECNICA.md              struttura dei DVD, schema DB, formato ISO
+PROBLEMI.md             errori comuni e soluzioni
+SHA256SUMS              checksum di binari e manifest
+avvia/                  launcher per Linux, macOS e Windows
+manifest/
+  pdf-attesi.txt        i 4.576 nomi dei PDF attesi
+  MD5SUMS-PDF           MD5 di ogni PDF
+bin/                    programmi per le cinque piattaforme</pre>
+
+    <h2>⚖️ Licenze</h2>
+    <div class="section-card">
+      <ul class="feature-list">
+        <li><span class="dot green"></span> <strong>Programmi</strong> — <code>lescienze</code>, <code>prepara-archivio</code> e <code>unifica-iso</code> sono distribuiti con licenza <strong>MIT</strong>.</li>
+        <li><span class="dot cyan"></span> <strong>Documentazione</strong> — <strong>CC BY-NC-SA 4.0</strong>.</li>
+        <li><span class="dot amber"></span> <strong>Terze parti</strong> — <code>innoextract</code> è distribuito con licenza <strong>ZLIB</strong>; i dettagli sono in <code>THIRD-PARTY.md</code>.</li>
+        <li><span class="dot rose"></span> <strong>Contenuti</strong> — PDF, database e copertine non sono coperti da queste licenze e non sono distribuiti nel repository.</li>
+      </ul>
+    </div>
+
+    <h2 style="margin-top:36px;">👉 Il passo successivo</h2>
+    <div class="section-card">
+      <p>
+        Una volta creati <code>library.db</code>, <code>copertine/</code> e <code>LESCIENZE_COMPLETO.iso</code>, il server <a href="lescienze.html" style="color:var(--accent-2);">Le Scienze Archive</a> li apre e mette a disposizione ricerca full-text, PDF in streaming, PWA e Raspberry Pi. La scheda del server racconta architettura, prestazioni e modalità d'uso.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <a href="lescienze.html" class="link-btn">🖥️ Scheda del server</a>
+        <a href="https://vigliafg.github.io/lescienze-pubblico/" class="link-btn" target="_blank" rel="noopener">🧭 Procedura guidata</a>
+        <a href="https://github.com/vigliafg/lescienze-pubblico" class="link-btn" target="_blank" rel="noopener">🧰 Repository strumenti</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>VibeWhisper · <a href="reanimated.html" style="color:var(--accent-2);">Reanimated</a> · <a href="https://github.com/vigliafg/lescienze-pubblico" style="color:var(--accent-2);">GitHub</a> · 2026</p>
+</footer>
+
+</body>
+</html>

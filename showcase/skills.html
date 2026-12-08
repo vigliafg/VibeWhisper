@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills — VibeWhisper</title>
+  <meta name="description" content="Competenze riutilizzabili per agenti: la sezione Skills raccoglie le skill che trasformano un prompt in un processo ripetibile, con script, riferimenti, validazione e output pronti da pubblicare.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">VibeWhisper</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#sezioni" class="active">Sezioni</a></li>
+      <li><a href="noesis.html">Noesis</a></li>
+    </ul>
+    <button class="hamburger" onclick="var o=document.getElementById('mobileNav');o.classList.toggle('open');this.textContent=o.classList.contains('open')?'✕':'☰';" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-nav-overlay" id="mobileNav" onclick="this.classList.remove('open');document.querySelector('.hamburger').textContent='☰';">
+    <a href="index.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Home</a>
+    <a href="index.html#sezioni" class="active" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Sezioni</a>
+    <a href="noesis.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Noesis</a>
+  </div>
+</nav>
+
+<main>
+  <div class="project-hero">
+    <picture>
+      <source media="(max-width: 768px)" srcset="banner-sezione-skills-mobile.svg">
+      <img src="banner-sezione-skills.svg" alt="Skills Banner" class="project-hero-banner">
+    </picture>
+    <a href="index.html#sezioni" class="back-link">← Tutte le sezioni</a>
+    <div class="icon-lg cyan">🧰</div>
+    <h1>Skills</h1>
+    <p class="subtitle">
+      Competenze riutilizzabili per <strong>Claude Code</strong> e per <strong>qualsiasi agente</strong>: istruzioni, script, riferimenti e regole di validazione che trasformano un compito complesso in un processo ripetibile e verificabile.
+    </p>
+    <div class="tech-tags">
+      <span class="tech-tag">Claude Code</span>
+      <span class="tech-tag">Agent-agnostic</span>
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Markdown</span>
+      <span class="tech-tag">EPUB / PDF</span>
+    </div>
+    <div style="margin-top:20px;">
+      <a href="#progetti" class="link-btn">📂 Vedi i progetti</a>
+    </div>
+  </div>
+
+  <div class="eco-wrap">
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">1</div><div class="lbl">Progetto</div></div>
+      <div class="stat-card"><div class="num">2</div><div class="lbl">Versioni della skill</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Formati di output</div></div>
+      <div class="stat-card"><div class="num">25.000+</div><div class="lbl">Parole per monografia</div></div>
+    </div>
+
+    <section class="eco-section" id="progetti">
+      <div class="eco-section-head">
+        <span class="eco-kicker">Sezione 09 · Competenze</span>
+        <h2>Il mestiere, scritto una volta</h2>
+        <p>Una skill è un manuale operativo per un agente: dice cosa produrre, con quali standard, come verificarlo e dove metterlo. Qui vive il repository che raccoglie le mie skill di supporto ai progetti.</p>
+      </div>
+
+      <div class="project-grid eco-grid">
+        <article class="eco-card project-card">
+          <div class="card-body">
+            <div class="eco-card-head">
+              <div class="icon cyan">🧰</div>
+              <div>
+                <h3>my-skill</h3>
+                <span class="eco-badge">Skills · Claude Code + generica</span>
+              </div>
+            </div>
+            <div class="tags">
+              <span class="tag">Claude Code</span><span class="tag">Agenti</span><span class="tag">Python</span><span class="tag">EPUB</span><span class="tag">PDF</span>
+            </div>
+            <p class="desc">
+              La skill <strong>medical-encyclopedia</strong> in due versioni: monografie evidence-based da 25.000+ parole, figure SVG originali, immagini con licenza, didascalie verificate ed export in HTML, sito, Markdown, EPUB e PDF.
+            </p>
+            <div class="eco-links">
+              <a href="my-skill.html" class="link-btn">Scheda →</a><a href="https://github.com/vigliafg/my-skill" class="link-btn" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/vigliafg/my-skill/blob/main/README.md" class="link-btn" target="_blank" rel="noopener">README</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="eco-section">
+      <div class="eco-section-head">
+        <span class="eco-kicker">Come sono collegate</span>
+        <h2>Fili comuni</h2>
+        <p>Le skill non sono snippet: sono processi completi con un contratto di qualità. La stessa impostazione vale per gli altri progetti del portfolio.</p>
+      </div>
+
+      <ul class="feature-list">
+        <li><span class="dot cyan"></span> <strong>Doppio ingresso</strong> — La stessa skill funziona come comando di Claude Code oppure come cartella che qualsiasi agente può leggere e seguire.</li>
+        <li><span class="dot purple"></span> <strong>Script, non solo prosa</strong> — Scafolding, build, validazione ed export sono programmi Python richiamabili, così il risultato non dipende dall'umore del modello.</li>
+        <li><span class="dot green"></span> <strong>Qualità misurabile</strong> — Soglie di parole, figure e referenze; citazioni risolte; crediti delle immagini; didascalie che spiegano davvero la figura.</li>
+        <li><span class="dot amber"></span> <strong>Un solo documento sorgente</strong> — La monografia genera voce standard e scheda: niente copie divergenti dello stesso contenuto.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>VibeWhisper · <a href="index.html#sezioni" style="color:var(--accent-2);">Tutte le sezioni</a> · 2026</p>
+</footer>
+
+</body>
+</html>

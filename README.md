@@ -2,7 +2,7 @@
 
 > Idee che diventano codice
 
-**VibeWhisper** è il portfolio showcase di **45 progetti** raccolti in **9 sezioni tematiche** — dal mondo dei PDF agli EPUB, dalla traduzione di documenti ai diagrammi Mermaid, dal cloud storage al batch renaming, dalla dettatura vocale all'analisi forex, fino ai database relazionali. Ogni progetto risolve un problema reale con un'interfaccia pensata per chi la usa.
+**VibeWhisper** è il portfolio showcase di **47 progetti** raccolti in **11 sezioni tematiche** — dal mondo dei PDF agli EPUB, dalla traduzione di documenti ai diagrammi Mermaid, dal cloud storage al batch renaming, dalla dettatura vocale all'analisi forex, fino ai database relazionali, alle skill per agenti e agli archivi rianimati. Ogni progetto risolve un problema reale con un'interfaccia pensata per chi la usa.
 
 ## 🚀 Guarda lo Showcase
 
@@ -23,6 +23,8 @@ La home è un hub: ogni sezione raccoglie i progetti per **tipo di lavoro**.
 | [🧩 Diagrammi & AI](showcase/diagrammi-ai.html) | 2 | Mermaid Creator, mermaid-to-excalidraw |
 | [🗂️ File, cloud & sicurezza](showcase/file-cloud-sicurezza.html) | 3 | Bulk Renamer PRO, Cyfer, TGM Drive NXT |
 | [🗄️ Database](showcase/database.html) | 2 | adbx-legacy (v0.10.0, Windows/macOS/Linux), dBX (v0.10.0, Python/PyQt6, wheel e bundle multipiattaforma) |
+| [🧰 Skills](showcase/skills.html) | 1 | my-skill: skill riutilizzabili per Claude Code e agenti, con la skill medical-encyclopedia |
+| [🕰️ Reanimated](showcase/reanimated.html) | 1 | Le Scienze Pubblico: strumenti e procedura guidata per i due DVD originali |
 
 La sezione **Noesis** ha una mappa dedicata che classifica i 14 repository in 6 famiglie. La tabella qui sotto elenca le **schede con pagina di dettaglio**; gli altri repository Noesis sono raggiungibili dalla mappa.
 
@@ -69,14 +71,17 @@ La sezione **Noesis** ha una mappa dedicata che classifica i 14 repository in 6 
 | 🔄 [Pandoc WASM Studio](showcase/pandoc-wasm-studio.html) | Convertitore universale di documenti nel browser | React 19, TypeScript, WebAssembly |
 | 🗄️ [adbx-legacy](showcase/adbx-legacy.html) | Clone di Alpha Four v3 su griglia 80×25: SQLite, DBF, regole, set, report, script. Release 0.10.0 con installer Windows NSIS, .dmg macOS, .deb e AppImage Linux | Python, PyQt6, SQLite |
 | 🧮 [dBX](showcase/dbasex.html) | Personal database in stile dBASE 5.5: Table Builder, Query Designer con QBE, form, report, etichette, MiniScript e validazione dei campi. Versione 0.10.0, 584 test, wheel e bundle Linux/Windows/macOS | Python, PyQt6, SQLite |
+| 🧰 [my-skill](showcase/my-skill.html) | Skill riutilizzabili per Claude Code e per qualsiasi agente. medical-encyclopedia: monografie evidence-based da 25.000+ parole, figure con crediti, didascalie verificate ed export in HTML, sito, Markdown, EPUB e PDF | Claude Code, Python, Markdown, Pillow, EPUB 3, PDF |
+| 📀 [Le Scienze Pubblico](showcase/lescienze-pubblico.html) | Documentazione e strumenti per trasformare i due DVD originali in library.db, 501 copertine e un'unica ISO con 4.576 PDF. Procedura guidata per Windows, macOS, Linux e Raspberry Pi; nessun contenuto distribuito. Release 0.1.3 | Go, ISO 9660, SQLite, innoextract, PWA |
 
 ## 🛠️ Tecnologie
 
 - **Frontend**: Vanilla JS, React 19 + TypeScript, Tailwind CSS, Electron, epub.js, CodeMirror 6
 - **Backend/CLI**: Python, Node.js, FastAPI, Docker
 - **Desktop GUI**: PyQt6, Flet, Tauri 2 + Rust, Tkinter, CustomTkinter, Textual
-- **API/AI**: Google Translate, DeepL, Microsoft/Bing, OpenRouter, Gemini, Telegram Bot API, Yahoo Finance, Claude Code
+- **API/AI**: Google Translate, DeepL, Microsoft/Bing, OpenRouter, Gemini, Telegram Bot API, Yahoo Finance, Claude Code, skill per agenti (Claude Code e agent-agnostic)
 - **Formati**: EPUB, PDF, Markdown, HTML/CSS, DOCX, LaTeX, Mermaid, SVG/PNG
+- **Archivi e supporti**: ISO 9660, innoextract, SQLite FTS5, MD5/SHA256, PWA offline
 - **Dati e motori**: SQLite, PyMuPDF, PyMuPDF4LLM, pdf2zh_next/BabelDOC, Pandoc WASM
 - **Statistica e R**: jStat, Victory, R 4.1+, Shiny, ggplot2, plotly, RcmdrMisc
 
@@ -85,7 +90,7 @@ La sezione **Noesis** ha una mappa dedicata che classifica i 14 repository in 6 
 ```
 VibeWhisper/
 ├── showcase/
-│   ├── index.html          # Home hub con le 9 sezioni
+│   ├── index.html          # Home hub con le 11 sezioni
 │   ├── styles.css          # Design system condiviso
 │   ├── noesis.html         # Mappa dell'ecosistema Noesis
 │   ├── documenti.html      # Sezione Documenti & PDF
@@ -96,9 +101,13 @@ VibeWhisper/
 │   ├── diagrammi-ai.html   # Sezione Diagrammi & AI
 │   ├── file-cloud-sicurezza.html  # Sezione File, cloud & sicurezza
 │   ├── database.html       # Sezione Database
+│   ├── skills.html         # Sezione Skills
+│   ├── reanimated.html     # Sezione Reanimated
 │   ├── epub-studio.html    # Scheda EPUB Studio
 │   ├── adbx-legacy.html    # Scheda adbx-legacy
 │   ├── dbasex.html         # Scheda dBX
+│   ├── my-skill.html       # Scheda my-skill
+│   ├── lescienze-pubblico.html  # Scheda Le Scienze Pubblico
 │   └── *.html              # Pagine dettaglio per ogni progetto
 ├── .agents/                # Codebuff skill config
 └── skills-lock.json

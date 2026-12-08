@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my-skill — VibeWhisper</title>
+  <meta name="description" content="my-skill: la skill medical-encyclopedia per Claude Code e per qualsiasi agente. Monografie evidence-based da 25.000+ parole, figure SVG, immagini con licenza, didascalie verificate, export HTML, sito, Markdown, EPUB e PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">VibeWhisper</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#sezioni" class="active">Sezioni</a></li>
+      <li><a href="noesis.html">Noesis</a></li>
+    </ul>
+    <button class="hamburger" onclick="var o=document.getElementById('mobileNav');o.classList.toggle('open');this.textContent=o.classList.contains('open')?'✕':'☰';" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-nav-overlay" id="mobileNav" onclick="this.classList.remove('open');document.querySelector('.hamburger').textContent='☰';">
+    <a href="index.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Home</a>
+    <a href="index.html#sezioni" class="active" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Sezioni</a>
+    <a href="noesis.html" onclick="event.stopPropagation();document.getElementById('mobileNav').classList.remove('open');document.querySelector('.hamburger').textContent='☰';">Noesis</a>
+  </div>
+</nav>
+
+<main>
+  <div class="project-hero">
+    <a href="skills.html" class="back-link">← Skills</a>
+    <div class="icon-lg cyan">🧰</div>
+    <h1>my-skill</h1>
+    <p class="subtitle">
+      Le mie <strong>skill riutilizzabili</strong> per Claude Code e per workflow agent-agnostici. La prima è <strong>medical-encyclopedia</strong>: produce voci mediche evidence-based e trattati multi-capitolo con sidebar collassabile, diagrammi SVG originali, immagini strumentali con licenza, illustrazioni didattiche con didascalia interna, tabelle e referenze verificate.
+    </p>
+    <div class="tech-tags">
+      <span class="tech-tag">Claude Code</span>
+      <span class="tech-tag">Agent-agnostic</span>
+      <span class="tech-tag">Python 3.10+</span>
+      <span class="tech-tag">Markdown</span>
+      <span class="tech-tag">PyYAML</span>
+      <span class="tech-tag">Pillow</span>
+      <span class="tech-tag">EPUB 3</span>
+      <span class="tech-tag">PDF</span>
+    </div>
+    <div style="margin-top:20px;">
+      <a href="https://github.com/vigliafg/my-skill" class="link-btn" target="_blank" rel="noopener">🔗 GitHub</a>
+      <a href="https://github.com/vigliafg/my-skill/blob/main/README.md" class="link-btn" target="_blank" rel="noopener">📄 README</a>
+      <a href="https://github.com/vigliafg/my-skill/tree/main/generic/medical-encyclopedia" class="link-btn" target="_blank" rel="noopener">📁 Versione generica</a>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <div class="section-card section-cose">
+      <h2>📖 Cos'è</h2>
+      <p>
+        <strong>my-skill</strong> è il repository delle competenze che uso per far lavorare gli agenti sui progetti. Non è una raccolta di prompt: ogni skill contiene un <strong>playbook</strong>, degli <strong>script</strong>, dei <strong>riferimenti</strong> e delle <strong>regole di validazione</strong> che rendono il risultato ripetibile.
+      </p>
+      <p>
+        La skill <strong>medical-encyclopedia</strong> è disponibile in due versioni che condividono script, riferimenti e asset: una per <strong>Claude Code</strong> (<code>SKILL.md</code>) e una <strong>generica</strong> per qualsiasi agente o modello (<code>AGENTS.md</code> + <code>PROMPT.md</code>). La monografia completa è sempre il documento sorgente; la voce standard e la scheda si derivano da essa su richiesta.
+      </p>
+    </div>
+
+    <div class="section-card section-chiserve">
+      <h2>👤 A chi serve</h2>
+      <p>
+        A chi deve produrre <strong>contenuti lunghi e verificabili</strong> — dispense, voci enciclopediche, monografie didattiche — senza perdere il controllo su fonti, figure e formati. A chi lavora con <strong>Claude Code, Codex, Cursor, Gemini CLI</strong> o un agente locale e vuole lo stesso standard ovunque. A chi vuole un esempio concreto di come si impacchetta una competenza: entry point, script, template, validatori e output finale.
+      </p>
+    </div>
+
+    <div class="section-card section-comefunziona">
+      <h2>⚙️ Come funziona</h2>
+      <p>
+        <strong>1. Scaffold:</strong> <code>new_book.py</code> crea la struttura della monografia con metadati, cartelle di contenuto e figure.<br>
+        <strong>2. Contenuto:</strong> si scrive verso le 25.000+ parole, si raccolgono 6–10 immagini strumentali con fonte, licenza e URL in <code>figures/credits.yaml</code>, si compilano le didascalie in <code>figures/captions.yaml</code>.<br>
+        <strong>3. Validazione:</strong> <code>validate.py</code> controlla contratto delle sezioni, citazioni irrisolte, figure e tabelle, crediti delle immagini, soglie di parole e presenza della monografia; <code>caption_lint.py</code> rifiuta le didascalie generiche o che ripetono solo il titolo.<br>
+        <strong>4. Build:</strong> <code>build.py</code> produce HTML monolitico, sito multi-pagina, Markdown, EPUB 3 e PDF, poi pubblica l'albero <code>deploy/home/&lt;voce&gt;/&lt;tipo&gt;/</code>.<br>
+        <strong>5. Verifica export:</strong> <code>check_epub.py</code> e <code>check_exports.py</code> dimostrano che ogni figura è presente e che l'indice coincide tra HTML, EPUB e PDF.<br>
+        <strong>6. Derivati:</strong> solo su richiesta, <code>derive.py</code> genera la voce standard o la scheda partendo dalla monografia completata.
+      </p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">2</div><div class="lbl">Versioni della skill</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Formati di output</div></div>
+      <div class="stat-card"><div class="num">25.000+</div><div class="lbl">Parole per monografia</div></div>
+      <div class="stat-card"><div class="num">0</div><div class="lbl">Errori nel test end-to-end</div></div>
+    </div>
+
+    <h2>✨ Caratteristiche principali</h2>
+    <ul class="feature-list">
+      <li><span class="dot cyan"></span> <strong>Monografia come sorgente</strong> — 25.000–35.000 parole, 6–10 immagini strumentali, fino a 10 illustrazioni AI, 12–18 tabelle e 50–80 referenze. Un testo più corto è una bozza, non il deliverable.</li>
+      <li><span class="dot purple"></span> <strong>Formati derivati</strong> — Voce standard (6.000–10.000 parole) e scheda sinottica (2.500–4.000 parole) si generano dalla monografia completata, non si riscrivono da zero.</li>
+      <li><span class="dot green"></span> <strong>Sidebar collassabile</strong> — Ogni pagina HTML ha un indice annidato fino a h4, stato di chiusura persistente e testo a larghezza piena quando la navigazione è nascosta.</li>
+      <li><span class="dot amber"></span> <strong>Indice dettagliato ovunque</strong> — Sidebar HTML, TOC Markdown con ancore, <code>nav.xhtml</code>/<code>NCX</code> EPUB e outline PDF usano lo stesso albero di heading.</li>
+      <li><span class="dot cyan"></span> <strong>Figure con contratto</strong> — Diagrammi SVG originali; immagini diagnostiche con crediti, licenza e URL; didascalie che decodificano pannelli, strutture e messaggio finale, con etichette A/B/C composte con Pillow.</li>
+      <li><span class="dot purple"></span> <strong>Disciplina delle fonti</strong> — PMID/DOI verificati, gerarchia guideline-first, avvertenze sul dosaggio, red flag, popolazioni speciali, controversie e educazione del paziente.</li>
+      <li><span class="dot green"></span> <strong>Validazione automatica</strong> — Contratto delle sezioni, citazioni, ID di figure e tabelle, crediti delle immagini raster, target di pagine e parole, struttura EPUB e integrità degli export.</li>
+      <li><span class="dot amber"></span> <strong>Un pacchetto completo</strong> — HTML monolitico, sito, Markdown + immagini, EPUB 3 e PDF, più un albero di consegna con tutti i deliverable e un archivio dei sorgenti.</li>
+    </ul>
+
+    <h2>📐 Le tre dimensioni</h2>
+    <table>
+      <thead>
+        <tr><th></th><th>Scheda sinottica</th><th>Voce standard</th><th>Monografia didattica</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pagine A4</td><td>8–12</td><td>20–30</td><td>60–100</td></tr>
+        <tr><td>Parole</td><td>2.500–4.000</td><td>6.000–10.000</td><td>25.000–35.000</td></tr>
+        <tr><td>Tabelle</td><td>2–3</td><td>5–7</td><td>12–18</td></tr>
+        <tr><td>Diagrammi SVG</td><td>2–3</td><td>4–6</td><td>10–15</td></tr>
+        <tr><td>Illustrazioni AI (max)</td><td>1–2 (2)</td><td>1–3 (3)</td><td>6–10 (10)</td></tr>
+        <tr><td>Immagini strumentali</td><td>1–2</td><td>2–3</td><td>6–10</td></tr>
+        <tr><td>Referenze</td><td>8–12</td><td>20–30</td><td>50–80</td></tr>
+        <tr><td>Capitoli</td><td>1</td><td>1 (o 2–3)</td><td>8–12</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:0.9rem;">
+      Budget completi, fasi e regole di selezione sono in <code>references/entry-dimensions.md</code>. Il budget si stampa con <code>plan.py --dimension monografia --topic "…"</code>.
+    </p>
+
+    <h2>🚀 Avvio rapido</h2>
+    <p>Con <code>SKILL_DIR</code> impostato sulla cartella della skill (versione generica) o su <code>~/.claude/skills/medical-encyclopedia</code> (Claude Code):</p>
+    <pre style="font-size:0.8rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+# 1. scaffold della monografia (default)
+python3 "$SKILL_DIR/scripts/new_book.py" \
+  "Osteoporosi: fisiopatologia, diagnosi e trattamento" \
+  --author "Autore" --lang it --out ./osteoporosi
+
+# 2. scrivi content/ e raccogli le immagini con crediti
+#    in figures/credits.yaml + figures/captions.yaml
+
+# 3. valida
+python3 "$SKILL_DIR/scripts/validate.py" ./osteoporosi
+python3 "$SKILL_DIR/scripts/caption_lint.py" ./osteoporosi
+
+# 4. build di tutti i formati e pubblicazione
+python3 "$SKILL_DIR/scripts/build.py" ./osteoporosi --formats all
+
+# 5. verifica figure e indice in EPUB/PDF
+python3 "$SKILL_DIR/scripts/check_exports.py" ./osteoporosi
+
+# 6. illustrazioni AI opzionali
+python3 "$SKILL_DIR/scripts/illustrate.py" ./osteoporosi
+
+# 7. derivati solo su richiesta
+python3 "$SKILL_DIR/scripts/derive.py" ./osteoporosi --to standard --out ./osteoporosi-standard
+python3 "$SKILL_DIR/scripts/derive.py" ./osteoporosi --to scheda --out ./osteoporosi-scheda</pre>
+
+    <h2>📦 Output</h2>
+    <pre style="font-size:0.78rem; line-height:1.7; background:rgba(16,20,30,0.8); overflow-x:auto;">
+build/book.html          # HTML monolitico
+build/site/              # sito multi-pagina con sidebar collassabile
+build/markdown/book.md   # Markdown + figure
+build/book.epub          # EPUB 3
+build/book.pdf           # A4 con segnalibri dettagliati
+
+deploy/home/&lt;voce&gt;/&lt;tipo-documento&gt;/
+├── &lt;voce&gt;-&lt;tipo&gt;.html
+├── &lt;voce&gt;-&lt;tipo&gt;.site.zip
+├── &lt;voce&gt;-&lt;tipo&gt;.md.zip
+├── &lt;voce&gt;-&lt;tipo&gt;.epub
+├── &lt;voce&gt;-&lt;tipo&gt;.pdf
+├── images/
+└── assets-and-working.zip</pre>
+    <p><code>&lt;tipo-documento&gt;</code> è <code>monografia</code>, <code>standard</code> o <code>scheda</code>. La monografia possiede l'archivio dei sorgenti: pubblicare un derivato nella stessa voce non lo sovrascrive.</p>
+
+    <h2>🧪 Testato end-to-end</h2>
+    <div class="section-card">
+      <ul class="feature-list">
+        <li><span class="dot green"></span> <strong>Monografia</strong> — 27.047 parole, 24 figure (12 SVG, 6 AI, 6 immagini cliniche con licenza), 19 tabelle, 41 referenze verificate, 105 pagine PDF, 228 voci di outline.</li>
+        <li><span class="dot cyan"></span> <strong>Voce standard</strong> — 6.764 parole, 10 figure, 7 tabelle, 33 pagine PDF, 56 voci di outline.</li>
+        <li><span class="dot purple"></span> <strong>Scheda</strong> — 2.786 parole, 3 figure, 2 tabelle, 16 pagine PDF, 27 voci di outline.</li>
+        <li><span class="dot amber"></span> <strong>Controlli</strong> — <code>validate.py</code> (con <code>caption_lint.py</code>), <code>check_epub.py</code> e <code>check_exports.py</code> → PASS, 0 errori, 0 warning su tutti e tre i formati.</li>
+        <li><span class="dot green"></span> <strong>Sidebar</strong> — collasso verificato con screenshot prima/dopo: il testo resta a larghezza piena quando la navigazione è nascosta.</li>
+      </ul>
+    </div>
+
+    <h2>🔒 Requisiti e privacy</h2>
+    <p>
+      Il core HTML/sito/Markdown/EPUB richiede Python, <code>markdown</code> e <code>PyYAML</code>; Pillow è fortemente consigliato per copertina e didascalie interne; la toolchain PDF richiede Chromium, <code>pdftotext</code> e Ghostscript. Le illustrazioni AI usano OpenRouter solo se attivate con una chiave. Nessun contenuto viene caricato su servizi esterni per la build normale: tutto viene prodotto in locale.
+    </p>
+
+    <div class="section-card section-cose" style="margin-top:28px;">
+      <h2>⚖️ Avvertenza e licenza</h2>
+      <p>
+        È materiale didattico, <strong>non consiglio medico</strong>. La skill impone disclaimer, risoluzione delle citazioni, avvertenze sul dosaggio e crediti delle immagini, ma la revisione clinica da parte di un professionista qualificato resta obbligatoria. Non inserire referenze o immagini cliniche inventate e non riprodurre testi o immagini protetti senza permesso.
+      </p>
+      <p>
+        Il repository <strong>non ha ancora una licenza</strong>: aggiungi un file <code>LICENSE</code> prima di redistribuire o usare il progetto commercialmente.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>VibeWhisper · <a href="skills.html" style="color:var(--accent-2);">Skills</a> · <a href="https://github.com/vigliafg/my-skill" style="color:var(--accent-2);">GitHub</a> · 2026</p>
+</footer>
+
+</body>
+</html>
